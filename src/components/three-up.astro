@@ -1,0 +1,70 @@
+---
+export interface Props {
+  items: Array<{
+    title: string;
+    description: string;
+    imageSrc: string;
+    imageAlt: string;
+  }>;
+  aspectRatio?: string;
+}
+
+const { items, aspectRatio } = Astro.props;
+---
+
+<section class="three-up" style={{ "--aspect-ratio": aspectRatio }}>
+  {
+    items.map((item) => (
+      <div class="item">
+        <img src={item.imageSrc} alt={item.imageAlt} />
+        <div class="details">
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .three-up {
+    align-items: start;
+    container: three-up / inline-size;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    margin-inline: auto;
+    padding: 40px max(5cqi, (100cqi - var(--max-inline-size)) / 2);
+  }
+
+  .item {
+    container: item / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-inline-size: 420px;
+
+    img {
+      aspect-ratio: var(--aspect-ratio, 5 / 2);
+      block-size: auto;
+      border-radius: 2px;
+      display: block;
+      inline-size: 100%;
+      object-fit: cover;
+    }
+
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.125em;
+    }
+
+    p {
+      margin-block-start: 4px;
+    }
+  }
+</style>

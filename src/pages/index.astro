@@ -1,16 +1,39 @@
 ---
+import DefaultLayout from "../layouts/default.astro";
+import Hero from "../components/hero.astro";
+import ThreeUp from "../components/three-up.astro";
 
+const items = [
+  {
+    title: "Real Developers, Real Feedback",
+    description:
+      "Get feedback from your target customers. Our network of professional developers will use your product and provide the critical feedback you need to launch with confidence.",
+    imageSrc:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=800",
+    imageAlt: "upward angle looking at skyscrapers",
+  },
+  {
+    title: "Product-Market Fit Check",
+    description:
+      "Make sure developers understand how your product fits into their stack. Proven product research techniques ensure you’re using language potential customers will understand.",
+    imageSrc:
+      "https://images.unsplash.com/photo-1573164574472-797cdf4a583a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=800",
+    imageAlt:
+      "a person working on their laptop with a coffee and a phone on the table",
+  },
+  {
+    title: "Go-Live Readiness Checklist",
+    description:
+      "To go live, you need to be sure. Our comprehensive launch assessment provides actionable steps to ensure you’re truly ready to take your product live.",
+    imageSrc:
+      "https://images.unsplash.com/photo-1758691736483-5f600b509962?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=800",
+    imageAlt:
+      "a person giving a presentation to a small group of people. they're showing a graph on a screen that represents sales data",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<DefaultLayout>
+  <Hero />
+  <ThreeUp items={items} />
+</DefaultLayout>

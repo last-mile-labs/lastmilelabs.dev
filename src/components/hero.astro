@@ -1,0 +1,78 @@
+---
+
+---
+
+<section class="hero">
+  <h1>Launch with confidence.</h1>
+  <p>
+    Validate your product and positioning with real developers. You built a
+    great product. Let us help you take it the last mile.
+  </p>
+  <p>
+    <a href="#booking-link" class="button">Book an intro call</a>
+  </p>
+  <img
+    src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1600"
+    alt="A group of people in an office"
+  />
+</section>
+
+<style>
+  .hero {
+    aspect-ratio: 16 / 9;
+    background: lightblue;
+    color-scheme: dark;
+    display: grid;
+    gap: 8px;
+    max-block-size: 70dvb;
+    min-inline-size: 100cqi;
+    padding: 80px max(5cqi, (100cqi - var(--max-inline-size)) / 2);
+    place-content: end start;
+    position: relative;
+
+    h1,
+    p {
+      margin: 0;
+      text-wrap: balance;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      color: var(--color-text-heading);
+      font-size: 4.5em;
+    }
+
+    p {
+      color: var(--color-text-default);
+      font-size: 1.25em;
+      max-inline-size: 960px;
+    }
+
+    img {
+      block-size: 100%;
+      inline-size: 100%;
+      inset: 0;
+      position: absolute;
+      object-fit: cover;
+      object-position: center bottom 10%;
+      z-index: 1;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        color(from var(--color-background) xyz x y z / 0.125),
+        color(
+            from var(--color-background) xyz calc(x * 0.03) calc(y * 0.03)
+              calc(z * 0.03) / 0.85
+          )
+          60%
+      );
+      z-index: 2;
+    }
+  }
+</style>

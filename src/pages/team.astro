@@ -1,0 +1,41 @@
+---
+import DefaultLayout from "../layouts/default.astro";
+import ThreeUp from "../components/three-up.astro";
+
+const items = [
+  {
+    title: "Marisa Morby — Product Research",
+    description:
+      "“Without the right questions, you’re not doing research; you’re confirming your own biases.” Marisa has conducted hundreds of research studies and generated millions of dollars in revenue for her clients.",
+    imageSrc:
+      "https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_800,ar_5:3,c_thumb,g_face/v1762035001/IMG_7858.jpg",
+    imageAlt: "Marisa Morby",
+  },
+  {
+    title: "Jason Lengstorf — Developer Tools",
+    description:
+      "“Developers aren’t allergic to marketing — they just won’t put up with hyperbole or half-truths.” With 20+ years of building for the web, Jason has deep experience in dev tools and a vast network of developers.",
+    imageSrc:
+      "https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_5:3,c_thumb,g_face/v1762035711/BA1_3204.jpg",
+    imageAlt: "Jason Lengstorf",
+  },
+  {
+    title: "Alex Sivers — Sales & Marketing",
+    description:
+      "“I’m-a gonna come to your house and cook your mom a nutritious, well-balanced meal.” Alex has been the mind behind successful marketing campaigns for some of the biggest tech companies in the world.",
+    imageSrc:
+      "https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_5:3,c_thumb,g_face/v1762035707/1760021413613.jpg",
+    imageAlt: "Alex Sivers",
+  },
+];
+---
+
+<DefaultLayout>
+  <ThreeUp items={items} aspectRatio="5/3" />
+</DefaultLayout>
+
+<style>
+  body {
+    padding-top: 40px;
+  }
+</style>
