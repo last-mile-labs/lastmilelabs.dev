@@ -9,6 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.14.4"
+    "@mux/mux-video": "^0.29.2",
+    "astro": "^5.14.4",
+    "lite-youtube-embed": "^0.3.4"
   }
 }
