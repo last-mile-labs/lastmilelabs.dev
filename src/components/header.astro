@@ -21,7 +21,7 @@
 
   <nav>
     <a href="/team">Team</a>
-    <a href="#learn-more">Learn More</a>
+    <a href="/book">Start</a>
   </nav>
 </header>
 
@@ -30,14 +30,14 @@
     align-items: center;
     background: color(from var(--color-background) srgb r g b / 0.6);
     backdrop-filter: blur(8px);
-    border-radius: 6px;
     box-shadow: 0 2px 8px
       color(from var(--color-text-heading) srgb r g b / 0.125);
     display: flex;
-    inset-block-start: 8px;
-    inset-inline: max(5cqi, (100dvi - 1280px) / 2);
+    inset-block-start: 0;
+    inset-inline: 0;
     justify-content: space-between;
     padding: 4px;
+    padding-inline: max(5cqi, (100dvi - 1280px) / 2);
     position: fixed;
     z-index: 1000;
   }
@@ -45,7 +45,7 @@
   svg {
     block-size: auto;
     display: block;
-    inline-size: 32px;
+    inline-size: 24px;
     background-blend-mode: difference;
   }
 
@@ -63,16 +63,16 @@
     outline-offset: 4px;
     text-decoration: none;
 
-    &[rel="home"] {
+    &[rel='home'] {
       align-items: center;
       display: flex;
       font-size: 1.125em;
-      font-weight: 900;
+      font-weight: 600;
       gap: 8px;
       line-height: var(--line-height-heading);
     }
 
-    &:not([rel="home"]) {
+    &:not([rel='home']) {
       border-radius: 2px;
       font-size: 0.75em;
       font-weight: 500;

@@ -4,34 +4,96 @@
 
 <section class="hero">
   <h1>Launch with confidence.</h1>
+
   <p>
     Validate your product and positioning with real developers. You built a
     great product. Let us help you take it the last mile.
   </p>
-  <p>
-    <a href="#booking-link" class="button">Book an intro call</a>
-  </p>
-  <img
-    src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1600"
-    alt="A group of people in an office"
-  />
+
+  <div class="button-container">
+    <button
+      popovertarget="video-popover"
+      popovertargetaction="show"
+      class="button"
+    >
+      <svg viewBox="0 0 30 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M30 17.3206L-1.63133e-06 34.6411L-1.17124e-07 4.63724e-05L30 17.3206Z"
+        ></path>
+      </svg>
+      Watch the video
+    </button>
+
+    <a href="/book" class="button secondary">Validate your product</a>
+  </div>
+
+  <mux-video
+    playback-id="IjG5fAyqcoPFB6dUWogEI7Ck7bZ2D1zSqvsZwIIPP008"
+    metadata-video-title="Last Mile Labs Promo"
+    autoplay
+    muted
+    loop></mux-video>
+
+  <script>
+    import '@mux/mux-video';
+  </script>
 </section>
+
+<div id="video-popover" popover>
+  <mux-video
+    class="promo-video"
+    playback-id="IjG5fAyqcoPFB6dUWogEI7Ck7bZ2D1zSqvsZwIIPP008"
+    metadata-video-title="Last Mile Labs Promo"
+    controls></mux-video>
+
+  <button
+    class="button secondary close-popover"
+    popovertarget="video-popover"
+    popovertargetaction="hide">&times; close</button
+  >
+</div>
+
+<script>
+  import type MuxVideoElement from '@mux/mux-video';
+
+  const openButton = document.querySelector(
+    '[popovertarget="video-popover"]',
+  ) as HTMLButtonElement;
+  const closeButton = document.querySelector(
+    '.close-popover',
+  ) as HTMLButtonElement;
+  const video = document.querySelector('.promo-video') as MuxVideoElement;
+
+  openButton.addEventListener('click', () => {
+    video.play();
+  });
+
+  closeButton.addEventListener('click', () => {
+    video.pause();
+  });
+</script>
 
 <style>
   .hero {
-    aspect-ratio: 16 / 9;
-    background: lightblue;
-    color-scheme: dark;
+    aspect-ratio: 1;
     display: grid;
-    gap: 8px;
+    gap: 16px;
     max-block-size: 70dvb;
+    min-block-size: 50dvb;
     min-inline-size: 100cqi;
-    padding: 80px max(5cqi, (100cqi - var(--max-inline-size)) / 2);
+    padding: 40px max(5cqi, (100cqi - var(--max-inline-size)) / 2);
     place-content: end start;
     position: relative;
 
+    @media (min-width: 960px) {
+      aspect-ratio: 16 / 9;
+      gap: 8px;
+      padding-block: 80px;
+    }
+
     h1,
-    p {
+    p,
+    .button-container {
       margin: 0;
       text-wrap: balance;
       position: relative;
@@ -40,39 +102,101 @@
 
     h1 {
       color: var(--color-text-heading);
-      font-size: 4.5em;
+      font-size: clamp(2em, 5.125cqi, 4.5em);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      text-box-edge: cap alphabetic;
+      text-box-trim: trim-both;
     }
 
     p {
       color: var(--color-text-default);
-      font-size: 1.25em;
+      font-size: clamp(0.875rem, 2.25cqi, 1.25em);
       max-inline-size: 960px;
     }
 
-    img {
-      block-size: 100%;
+    .button-container {
+      display: flex;
+      gap: 8px;
+
+      @media (min-width: 960px) {
+        gap: 16px;
+      }
+    }
+
+    .button {
+      align-items: center;
+      display: flex;
+      font-size: clamp(0.75rem, 2cqi, 1rem);
+      gap: 8px;
+      inline-size: fit-content;
+      margin: 0;
+
+      svg {
+        align-self: center;
+        inline-size: 16px;
+
+        path {
+          fill: var(--color-primary);
+          transition: 250ms fill linear;
+        }
+      }
+
+      &:is(:hover, :focus, :active) path {
+        fill: var(--color-background);
+      }
+    }
+
+    img,
+    mux-video {
+      --media-object-fit: cover;
+
+      block-size: 60%;
       inline-size: 100%;
       inset: 0;
       position: absolute;
-      object-fit: cover;
-      object-position: center bottom 10%;
       z-index: 1;
+
+      @media (min-width: 960px) {
+        block-size: 100%;
+      }
     }
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       inset: 0;
+      inset-block-end: 40%;
       background: linear-gradient(
         to bottom,
-        color(from var(--color-background) xyz x y z / 0.125),
-        color(
-            from var(--color-background) xyz calc(x * 0.03) calc(y * 0.03)
-              calc(z * 0.03) / 0.85
-          )
-          60%
+        color(from var(--color-background) xyz x y z / 0) 25%,
+        color(from var(--color-background) xyz x y z / 0.75) 60%,
+        color(from var(--color-background) xyz x y z / 1)
       );
       z-index: 2;
+
+      @media (min-width: 960px) {
+        inset-block-end: 0;
+      }
+    }
+  }
+
+  #video-popover:popover-open {
+    align-items: center;
+    background: var(--color-background);
+    border: 0;
+    block-size: 100dvb;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    inline-size: 100dvi;
+    justify-content: center;
+    z-index: 1000;
+
+    mux-video {
+      aspect-ratio: 16 / 9;
+      max-block-size: 90dvb;
+      max-inline-size: 90dvi;
     }
   }
 </style>

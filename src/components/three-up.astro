@@ -12,7 +12,7 @@ export interface Props {
 const { items, aspectRatio } = Astro.props;
 ---
 
-<section class="three-up" style={{ "--aspect-ratio": aspectRatio }}>
+<section class="three-up" style={{ '--aspect-ratio': aspectRatio }}>
   {
     items.map((item) => (
       <div class="item">
@@ -32,7 +32,7 @@ const { items, aspectRatio } = Astro.props;
     container: three-up / inline-size;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
+    gap: 40px;
     justify-content: center;
     margin-inline: auto;
     padding: 40px max(5cqi, (100cqi - var(--max-inline-size)) / 2);
@@ -60,7 +60,9 @@ const { items, aspectRatio } = Astro.props;
     }
 
     h2 {
-      font-size: 1.125em;
+      font-size: clamp(1.125em, 6cqi, 1.375em);
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
 
     p {

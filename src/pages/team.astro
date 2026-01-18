@@ -1,41 +1,199 @@
 ---
-import DefaultLayout from "../layouts/default.astro";
-import ThreeUp from "../components/three-up.astro";
-
-const items = [
-  {
-    title: "Marisa Morby — Product Research",
-    description:
-      "“Without the right questions, you’re not doing research; you’re confirming your own biases.” Marisa has conducted hundreds of research studies and generated millions of dollars in revenue for her clients.",
-    imageSrc:
-      "https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_800,ar_5:3,c_thumb,g_face/v1762035001/IMG_7858.jpg",
-    imageAlt: "Marisa Morby",
-  },
-  {
-    title: "Jason Lengstorf — Developer Tools",
-    description:
-      "“Developers aren’t allergic to marketing — they just won’t put up with hyperbole or half-truths.” With 20+ years of building for the web, Jason has deep experience in dev tools and a vast network of developers.",
-    imageSrc:
-      "https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_5:3,c_thumb,g_face/v1762035711/BA1_3204.jpg",
-    imageAlt: "Jason Lengstorf",
-  },
-  {
-    title: "Alex Sivers — Sales & Marketing",
-    description:
-      "“I’m-a gonna come to your house and cook your mom a nutritious, well-balanced meal.” Alex has been the mind behind successful marketing campaigns for some of the biggest tech companies in the world.",
-    imageSrc:
-      "https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_5:3,c_thumb,g_face/v1762035707/1760021413613.jpg",
-    imageAlt: "Alex Sivers",
-  },
-];
+import DefaultLayout from '../layouts/default.astro';
 ---
 
 <DefaultLayout>
-  <ThreeUp items={items} aspectRatio="5/3" />
+  <section class="team">
+    <figure class="group-photo">
+      <img
+        src="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_3600/v1768439324/Timeline_1_00_00_57_00.jpg"
+        srcset="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_300/v1768439324/Timeline_1_00_00_57_00.jpg 300w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600/v1768439324/Timeline_1_00_00_57_00.jpg 600w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_1200/v1768439324/Timeline_1_00_00_57_00.jpg 1200w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_2400/v1768439324/Timeline_1_00_00_57_00.jpg 2400w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_3600/v1768439324/Timeline_1_00_00_57_00.jpg 3600w"
+        alt="three people standing together with their arms crossed, looking confidently into the camera"
+      />
+    </figure>
+
+    <div class="people">
+      <article class="person">
+        <figure>
+          <img
+            src="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_800,ar_1,c_thumb,g_face/v1762035001/IMG_7858.jpg"
+            srcset="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_50,ar_1,c_thumb,g_face/v1762035001/IMG_7858.jpg 50w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_100,ar_1,c_thumb,g_face/v1762035001/IMG_7858.jpg 100w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_200,ar_1,c_thumb,g_face/v1762035001/IMG_7858.jpg 200w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_400,ar_1,c_thumb,g_face/v1762035001/IMG_7858.jpg 400w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_1,c_thumb,g_face/v1762035001/IMG_7858.jpg 600w"
+            alt="Marisa Morby"
+          />
+        </figure>
+        <div class="info">
+          <h3>Marisa Morby</h3>
+          <p class="title">Product Research</p>
+        </div>
+        <div class="details">
+          <blockquote>
+            <p>
+              “Without the right questions, you’re not doing research; you’re
+              confirming your own biases.”
+            </p>
+          </blockquote>
+          <p class="bio">
+            Marisa has conducted hundreds of research studies and generated
+            millions of dollars in revenue for her clients.
+          </p>
+        </div>
+      </article>
+
+      <article class="person">
+        <figure>
+          <img
+            src="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_800,ar_1,c_thumb,g_face/v1762035711/BA1_3204.jpg"
+            srcset="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_50,ar_1,c_thumb,g_face/v1762035711/BA1_3204.jpg 50w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_100,ar_1,c_thumb,g_face/v1762035711/BA1_3204.jpg 100w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_200,ar_1,c_thumb,g_face/v1762035711/BA1_3204.jpg 200w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_400,ar_1,c_thumb,g_face/v1762035711/BA1_3204.jpg 400w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_1,c_thumb,g_face/v1762035711/BA1_3204.jpg 600w"
+            alt="Jason Lengstorf"
+          />
+        </figure>
+        <div class="info">
+          <h3>Jason Lengstorf</h3>
+          <p class="title">Developer Tooling</p>
+        </div>
+        <div class="details">
+          <blockquote>
+            <p>
+              “Developers aren’t allergic to marketing — they just won’t put up
+              with hyperbole or half-truths.”
+            </p>
+          </blockquote>
+          <p class="bio">
+            With 20+ years of building for the web, Jason has deep experience in
+            dev tools and a vast network of developers.
+          </p>
+        </div>
+      </article>
+
+      <article class="person">
+        <figure>
+          <img
+            src="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_800,ar_1,c_thumb,g_face/v1762035707/1760021413613.jpg"
+            srcset="https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_50,ar_1,c_thumb,g_face/v1762035707/1760021413613.jpg 50w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_100,ar_1,c_thumb,g_face/v1762035707/1760021413613.jpg 100w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_200,ar_1,c_thumb,g_face/v1762035707/1760021413613.jpg 200w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_400,ar_1,c_thumb,g_face/v1762035707/1760021413613.jpg 400w, https://res.cloudinary.com/jlengstorf/image/upload/f_auto/q_auto/w_600,ar_1,c_thumb,g_face/v1762035707/1760021413613.jpg 600w"
+            alt="Jason Lengstorf"
+          />
+        </figure>
+        <div class="info">
+          <h3>Alex Sivers</h3>
+          <p class="title">Sales & Marketing</p>
+        </div>
+        <div class="details">
+          <blockquote>
+            <p>
+              “Great product marketing doesn’t persuade an audience — it proves
+              you understand them.”
+            </p>
+          </blockquote>
+          <p class="bio">
+            Alex has spent 20+ years leading brand and go-to-market work for
+            some of the world’s most recognizable tech companies.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
 </DefaultLayout>
 
 <style>
   body {
     padding-top: 40px;
+  }
+
+  .team {
+    container: team / inline-size;
+    display: grid;
+    gap: 40px;
+    grid-template-areas:
+      'photo'
+      'people';
+    margin: 40px auto 64px;
+    max-inline-size: min(90cqi, 960px);
+
+    .group-photo {
+      aspect-ratio: 4 / 3;
+      grid-area: photo;
+      margin: 0;
+      max-inline-size: 100%;
+
+      img {
+        block-size: 100%;
+        display: block;
+        inline-size: 100%;
+        object-fit: cover;
+      }
+    }
+
+    @media (min-width: 960px) {
+      grid-template: 'photo people' / 40% 1fr;
+
+      .group-photo {
+        aspect-ratio: 5 / 8;
+      }
+    }
+  }
+
+  .people {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    grid-area: people;
+  }
+
+  .person {
+    display: grid;
+    gap: 16px;
+    grid-template:
+      'image heading'
+      'bio bio' / 80px 1fr;
+
+    figure {
+      grid-area: image;
+      margin: 0;
+
+      img {
+        block-size: 100%;
+        border-radius: 3px;
+        display: block;
+        inline-size: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .info {
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      grid-area: heading;
+
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        text-box: trim-both cap alphabetic;
+      }
+
+      .title {
+        color: var(--color-text-muted);
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-box: trim-both cap alphabetic;
+        text-transform: uppercase;
+      }
+    }
+
+    .details {
+      font-size: clamp(0.875rem, 1.75cqi, 1rem);
+      grid-area: bio;
+      text-wrap: pretty;
+
+      blockquote {
+        margin: 0;
+      }
+    }
+
+    @media (min-width: 960px) {
+      grid-template: 'image heading' 'image bio' / 140px;
+    }
   }
 </style>

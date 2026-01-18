@@ -1,7 +1,7 @@
 ---
-import Header from "../components/header.astro";
-import LearnMore from "../components/learn-more.astro";
-import Footer from "../components/footer.astro";
+import Header from '../components/header.astro';
+import LearnMore from '../components/learn-more.astro';
+import Footer from '../components/footer.astro';
 ---
 
 <html lang="en">
@@ -11,7 +11,7 @@ import Footer from "../components/footer.astro";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Teachers:ital,wght@0,400..800;1,400..800&display=swap"
       rel="stylesheet"
     />
 
@@ -60,7 +60,7 @@ import Footer from "../components/footer.astro";
 
     /* named colors */
     --color-background: light-dark(var(--color-grey-50), var(--color-grey-900));
-    --color-primary: light-dark(#ff0, #dd0);
+    --color-primary: light-dark(#0771b2, #2c9de3);
     --color-secondary: light-dark(#00f, #f00);
     --color-text-default: light-dark(
       var(--color-grey-600),
@@ -81,9 +81,9 @@ import Footer from "../components/footer.astro";
 
     /* fonts */
     --font-default:
-      system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol";
-    --font-heading: "Rubik", var(--font-default);
+      system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol';
+    --font-heading: 'Teachers', var(--font-default);
     --line-height-default: 1.45;
     --line-height-heading: 1.1;
 
@@ -115,7 +115,8 @@ import Footer from "../components/footer.astro";
     font-family: var(--font-heading);
     font-optical-sizing: auto;
     font-style: normal;
-    font-weight: 800;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: var(--line-height-heading);
     margin: 16px 0 0;
 
@@ -137,6 +138,7 @@ import Footer from "../components/footer.astro";
   }
 
   .button {
+    background-color: transparent;
     border: 2px solid var(--color-primary);
     border-radius: 4px;
     color: var(--color-primary);
@@ -156,6 +158,10 @@ import Footer from "../components/footer.astro";
     &:where(:hover, :focus) {
       background-color: var(--color-primary);
       color: var(--color-background);
+    }
+
+    &.secondary {
+      border-color: transparent;
     }
   }
 </style>
