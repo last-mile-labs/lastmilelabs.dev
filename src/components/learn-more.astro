@@ -109,7 +109,7 @@ import 'lite-youtube-embed/src/lite-yt-embed.css';
     grid-template:
       'report' min(90cqi, 500px)
       'contact' / minmax(0, 1fr);
-    justify-content: center;
+    justify-items: center;
     margin-inline: auto;
     max-inline-size: min(100cqi, 960px + var(--padding));
     padding: 40px max(5cqi, var(--padding) / 2);
@@ -126,7 +126,7 @@ import 'lite-youtube-embed/src/lite-yt-embed.css';
   .report {
     aspect-ratio: 1;
     grid-area: report;
-    justify-self: center;
+    inline-size: 100%;
     min-block-size: stretch;
     max-inline-size: 500px;
     position: relative;

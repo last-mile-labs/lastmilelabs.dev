@@ -31,9 +31,9 @@ const { items, aspectRatio } = Astro.props;
     align-items: start;
     container: three-up / inline-size;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 40px;
-    justify-content: center;
+    justify-items: center;
     margin-inline: auto;
     padding: 40px max(5cqi, (100cqi - var(--max-inline-size)) / 2);
   }
@@ -43,6 +43,7 @@ const { items, aspectRatio } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    inline-size: 100%;
     max-inline-size: 420px;
 
     img {
